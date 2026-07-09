@@ -13,7 +13,12 @@ public class Main {
         System.out.print("Enter your phone number: ");
         String phone = input.nextLine();
 
-        Customer customer = new Customer(name, phone);
+       // Customer customer = new Customer(name, phone);
+        // don't have to use builder because we have only (name,phone) but it will be important when we have many arguments
+        Customer customer = new CustomerBuilder()
+                .setName(name)
+                .setPhoneNumber(phone)
+                .build();
 
         // Create menu
         Menu menu = new Menu();
@@ -44,6 +49,7 @@ public class Main {
             System.out.println("\nChoose Payment Method");
             System.out.println("1. Cash");
             System.out.println("2. Card");
+            System.out.println("3. Valu Installments");
 
             int choice = input.nextInt();
 
@@ -53,9 +59,15 @@ public class Main {
             } else if (choice == 2) {
                 customer.getOrder().setPayment(new CardPayment());
                 break;
-            } else {
-                System.out.println("Invalid choice! Please enter 1 or 2.");
             }
+            else if (choice == 3) {
+                customer.getOrder().setPayment(new ValuPayment());
+                break;
+            }
+            else {
+                System.out.println("Invalid choice! Please enter 1, 2, or 3.");
+            }
+
         }
 
         // Print receipt
